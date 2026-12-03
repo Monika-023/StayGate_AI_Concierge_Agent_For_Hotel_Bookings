@@ -66,8 +66,8 @@ Make sure you have the following:
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/Monika-023/StayGate.git
-   cd StayGate
+   git clone https://github.com/Monika-023/StayGate_AI_Concierge_Agent_For_Hotel_Bookings.git
+   cd StayGate_AI_Concierge_Agent_For_Hotel_Bookings
    ```
 
 2. **Create a virtual environment:**
