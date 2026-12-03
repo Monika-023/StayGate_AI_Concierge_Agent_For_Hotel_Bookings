@@ -1,0 +1,11 @@
+streamlit
+python-dotenv
+langgraph
+langchain-core
+langchain-groq
+mcp>=1.24,<2
+langchain-mcp-adapters
+langfuse
+langchain
+langgraph-checkpoint-sqlite
+aiosqlite
