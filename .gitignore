@@ -1,31 +1,28 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
 
-# Python virtual environment
+# Virtual environment
 venv/
 .venv/
-pyvenv/
+env/
 
-# Python cache
-__pycache__/
-*.pyc
-*.pyo
-
-# Environment variables and secrets
+# Environment variables
 .env
-.env.*
-!.env.example
-
-# Database files
-*.db
-*.sqlite
-*.sqlite3
 
 # Logs
 *.log
 
-# IDE files
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
 .vscode/
 .idea/
 
-# Operating system
+# OS
 .DS_Store
 Thumbs.db
