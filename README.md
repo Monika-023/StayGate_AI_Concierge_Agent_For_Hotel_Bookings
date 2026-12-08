@@ -39,6 +39,7 @@ The project shows how AI agents, workflow orchestration, and external tool integ
 ## 📁 Project Structure
 
 ```text
+## 📁 Project Structure
 
 ```text
 StayGate/
