@@ -39,9 +39,6 @@ The project shows how AI agents, workflow orchestration, and external tool integ
 ## 📁 Project Structure
 
 ```text
-## 📁 Project Structure
-
-```text
 StayGate/
 ├── agent/                  # LangGraph agent, LLM setup, state, and system prompt
 ├── backend/
@@ -119,238 +116,82 @@ LANGFUSE_HOST=your_langfuse_host
 
 Never upload your `.env` file or API credentials to GitHub.
 
-**5. Start the application**
+**5. Start the backend MCP server**
 
-```bash
-streamlit run frontend/app.py
-```
+The backend MCP server is located at backend/server.py.
 
-Open the local URL displayed in your terminal.
+  python backend/server.py
 
-The MCP server is started automatically by the MCP client when required. You do not need to start it separately.
+The MCP server uses STDIO transport and is normally launched automatically by the MCP client when the chatbot needs its tools. Therefore, you do not need to run this command separately during normal application execution. It is included for standalone testing or debugging.
 
-### Option 2: Run Using Docker
+**6. Start the frontend application**
 
-**1. Install and start Docker Desktop**
+  streamlit run frontend/app.py
+
+Open the local URL displayed in your terminal and start chatting with StayGate.
+
+**Option 2: Run Using Docker**
+
+**1. Start Docker Desktop**
 
 Make sure Docker Desktop is running.
 
 **2. Configure environment variables**
 
-Ensure your `.env` file exists in the project root and contains the required API credentials.
+Ensure your .env file exists in the project root and contains your required API credentials.
 
 **3. Build and start the application**
 
-From the project root, run:
-
-```bash
 docker compose up -d --build
-```
 
-This builds the Docker image and starts the application container.
-
+Docker starts the Streamlit frontend, and the MCP server is launched automatically by the MCP client when required.
+  
 **4. Access the chatbot**
-
-Open:
-
-```text
-http://localhost:8501
-```
-
+  
+ Open:
+  
+  http://localhost:8501
+  
 **5. Useful Docker commands**
-
-Stop the application:
-
-```bash
-docker compose down
-```
-
-Start the application:
-
-```bash
-docker compose up -d
-```
-
-View application logs:
-
-```bash
-docker compose logs -f
-```
-
-Check running containers:
-
-```bash
-docker ps
-```
-
-### Database Persistence
-
-StayGate uses SQLite for hotel operations and LangGraph conversation checkpointing.
-
-The project's `data` directory is mounted into the Docker container using a Docker Compose volume mapping:
-
-```yaml
-volumes:
-  - ./data:/data
-```
-
-This keeps database files on the host machine, so data is preserved when the container is stopped or restarted.
-```
-
-## 🚀 Getting Started
-
-Follow these steps to set up the project locally.
-
-### Prerequisites
-
-Make sure you have the following:
-
-* Python 3
-* pip
-* Git
-* Docker Desktop (for Docker execution)
-* A Groq API key
-* A Langfuse account and credentials (for monitoring)
-
-### Installation
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/Monika-023/StayGate_AI_Concierge_Agent_For_Hotel_Bookings.git
-   cd StayGate_AI_Concierge_Agent_For_Hotel_Bookings
-   ```
-
-2. **Create a virtual environment:**
-
-   ```bash
-   python -m venv .venv
-   ```
-
-   Activate it on Windows:
-
-   ```bash
-   .venv\Scripts\activate
-   ```
-
-3. **Install dependencies:**
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Configure environment variables:**
-
-   Create a `.env` file in the root directory and add your API credentials:
-
-   ```env
-   GROQ_API_KEY=your_groq_api_key
-   GROQ_MODEL=openai/gpt-oss-20b
-
-   LANGFUSE_PUBLIC_KEY=your_langfuse_public_key
-   LANGFUSE_SECRET_KEY=your_langfuse_secret_key
-   LANGFUSE_HOST=your_langfuse_host
-   ```
-
-   Keep your `.env` file private. Never upload API keys or secret credentials to GitHub.
-
-5. **Start the backend MCP server:**
-
-   The backend MCP server is located at backend/server.py.
-
-      python backend/server.py
-
-   The MCP server uses STDIO transport and is normally launched automatically by the MCP client when the chatbot needs its tools. Therefore, you do not need to run this command separately during normal application execution. It is included for standalone testing or debugging.
-6. **Start the frontend application**
-
-   streamlit run frontend/app.py
-
-   Open the local URL displayed in your terminal and start chatting with StayGate.
-
-**Option 2: Run Using Docker**
-
-   **1. Start Docker Desktop**
-
-   Make sure Docker Desktop is running.
-
-   **2. Configure environment variables**
-
-   Ensure your .env file exists in the project root and contains your required API credentials.
-
-   **3. Build and start the application**
-
-   docker compose up -d --build
-
-   Docker starts the Streamlit frontend, and the MCP server is launched automatically by the MCP client when required.
-
-   **4. Access the chatbot**
-
-   Open:
-
-   http://localhost:8501
-
-   **5. Useful Docker commands**
-
-   Stop the application:
-
-   docker compose down
-
-   Start the application:
-
-   docker compose up -d
-
-   View application logs:
-
-   docker compose logs -f
-
-   Check running containers:
-
-   docker ps
-
+  
+**Stop the application:**
+  
+  docker compose down
+  
+**Start the application:**
+  
+  docker compose up -d
+  
+**View application logs:**
+  
+  docker compose logs -f
+  
+**Check running containers:**
+  
+  docker ps
+  
 **Database Persistence**
-
-   StayGate uses SQLite for hotel operations and LangGraph conversation checkpointing.
-
-   The project's data directory is mounted into the Docker container:
-
-   volumes:
-   - ./data:/data
-
-   This ensures that hotel records, bookings, and conversation checkpoints persist across container restarts.
-
-**Example conversation:**
-
-```text
-User: Show me the available hotels.
-
-User: What room types are available?
-
-User: Check availability for a Deluxe room.
-
-User: I want to book a Deluxe room for 2 nights.
-
-Assistant: Please review your booking details.
-
-User: Approve booking.
-```
-
-The Human-in-the-Loop workflow lets you review the booking details and approve, edit, or reject the booking before it is executed.
-
+  
+  StayGate uses SQLite for hotel operations and LangGraph conversation checkpointing.
+  
+The project's data directory is mounted into the Docker container:
+  
+volumes:
+    - ./data:/data
+  
+  This ensures that hotel records, bookings, and conversation checkpoints persist across container restarts.
+  
 ## 🤝 Contributing
-
-Contributions are welcome! To contribute:
-
-1. Fork the project.
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your changes (`git commit -m 'Add AmazingFeature'`).
-4. Push to the branch (`git push origin feature/AmazingFeature`).
-5. Open a Pull Request.
-
+  
+  Contributions are welcome! To contribute:
+  
+  1. Fork the project.
+  2. Create a feature branch (`git checkout -b feature/AmazingFeature`).
+  3. Commit your changes (`git commit -m 'Add AmazingFeature'`).
+  4. Push to the branch (`git push origin feature/AmazingFeature`).
+  5. Open a Pull Request.
+  
 ## 📄 License
+  Distributed under the MIT License. See `LICENSE` for more information
 
-<<<<<<< HEAD
-Distributed under the MIT License. See `LICENSE` for more information
 
-=======
-Distributed under the MIT License. See `LICENSE` for more information.
->>>>>>> 3be9a29 (Add Docker support and update project documentation)
