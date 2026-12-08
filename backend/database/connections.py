@@ -1,13 +1,16 @@
+import os
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-# Database configuration
-BASE_DIR = Path(__file__).resolve().parents[1]
-DB_PATH = BASE_DIR / "hotel_database.db"
+DATA_DIR = Path(
+    os.getenv("APP_DATA_DIR", str(PROJECT_ROOT / "data"))
+)
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-
+DB_PATH = DATA_DIR / "hotel_database.db"
 @contextmanager
 def db():
     conn = sqlite3.connect(DB_PATH, timeout=30)

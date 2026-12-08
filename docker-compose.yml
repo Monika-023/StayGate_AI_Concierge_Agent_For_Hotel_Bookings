@@ -1,0 +1,19 @@
+
+services:
+  hotel-chatbot:
+    build: .
+    container_name: staygate-hotel-chatbot
+
+    ports:
+      - "8501:8501"
+
+    env_file:
+      - .env
+
+    environment:
+      APP_DATA_DIR: /data
+
+    volumes:
+      - ./data:/data
+
+    restart: unless-stopped
